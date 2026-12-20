@@ -1,5 +1,5 @@
-// Bilgisayarda (g++) söz dizimi ve mantık kontrolü için Arduino API'sinin basit karşılığı.
-// Gerçek kart için Arduino IDE kullanılır; bu dosya sadece test içindir.
+// Minimal stand-in for the Arduino API, used to compile and run sketches on a PC (g++).
+// Use the Arduino IDE for the real board; this file is only for testing.
 #pragma once
 #include <stdint.h>
 #include <stdlib.h>
@@ -29,17 +29,17 @@ typedef bool boolean;
 #define RAD_TO_DEG 57.29577951308232
 #define constrain(x,a,b) ((x)<(a)?(a):((x)>(b)?(b):(x)))
 #define F(s) (s)
-extern unsigned long _sahte_millis;
-extern int _sahte_pin[32];
-inline unsigned long millis(){ return _sahte_millis; }
-inline unsigned long micros(){ return _sahte_millis*1000UL; }
-inline void delay(unsigned long ms){ _sahte_millis += ms; }
+extern unsigned long _fake_millis;
+extern int _fake_pin[32];
+inline unsigned long millis(){ return _fake_millis; }
+inline unsigned long micros(){ return _fake_millis*1000UL; }
+inline void delay(unsigned long ms){ _fake_millis += ms; }
 inline void delayMicroseconds(unsigned int){}
 inline void pinMode(int,int){}
-inline void digitalWrite(int p,int v){ if(p>=0&&p<32)_sahte_pin[p]=v; }
-inline int  digitalRead(int p){ return (p>=0&&p<32)?_sahte_pin[p]:0; }
-inline void analogWrite(int p,int v){ if(p>=0&&p<32)_sahte_pin[p]=v; }
-inline int  analogRead(int p){ return (p>=0&&p<32)?_sahte_pin[p]:0; }
+inline void digitalWrite(int p,int v){ if(p>=0&&p<32)_fake_pin[p]=v; }
+inline int  digitalRead(int p){ return (p>=0&&p<32)?_fake_pin[p]:0; }
+inline void analogWrite(int p,int v){ if(p>=0&&p<32)_fake_pin[p]=v; }
+inline int  analogRead(int p){ return (p>=0&&p<32)?_fake_pin[p]:0; }
 inline unsigned long pulseIn(int,int,unsigned long=1000000UL){ return 0; }
 inline void tone(int,unsigned int,unsigned long=0){}
 inline void noTone(int){}
@@ -87,25 +87,25 @@ inline String operator+(const char* a, const String& b){ return String(std::stri
 
 class HardwareSerial {
 public:
-  std::string giris;   // testte doldurulabilir
-  std::string cikis;
+  std::string input;   // can be filled by a test
+  std::string output;
   void begin(long){}
-  int available(){ return (int)giris.size(); }
-  int read(){ if(giris.empty()) return -1; int c=(unsigned char)giris[0]; giris.erase(0,1); return c; }
-  int peek(){ return giris.empty()?-1:(unsigned char)giris[0]; }
-  String readStringUntil(char t){ size_t i=giris.find(t); std::string r=giris.substr(0,i); giris.erase(0, i==std::string::npos?giris.size():i+1); return String(r); }
-  template<class T> void print(T v){ cikis += String(v).s; }
-  void print(const char* v){ cikis += v; }
-  void print(char v){ cikis += v; }
-  void print(const String& v){ cikis += v.s; }
-  void print(float v,int d){ cikis += String(v,d).s; }
-  void print(double v,int d){ cikis += String(v,d).s; }
-  void print(int v,int base){ char b[34]; snprintf(b,34, base==16?"%X":"%d", v); cikis+=b; }
-  template<class T> void println(T v){ print(v); cikis += "\n"; }
-  void println(float v,int d){ print(v,d); cikis += "\n"; }
-  void println(double v,int d){ print(v,d); cikis += "\n"; }
-  void println(){ cikis += "\n"; }
-  void write(uint8_t c){ cikis += (char)c; }
+  int available(){ return (int)input.size(); }
+  int read(){ if(input.empty()) return -1; int c=(unsigned char)input[0]; input.erase(0,1); return c; }
+  int peek(){ return input.empty()?-1:(unsigned char)input[0]; }
+  String readStringUntil(char t){ size_t i=input.find(t); std::string r=input.substr(0,i); input.erase(0, i==std::string::npos?input.size():i+1); return String(r); }
+  template<class T> void print(T v){ output += String(v).s; }
+  void print(const char* v){ output += v; }
+  void print(char v){ output += v; }
+  void print(const String& v){ output += v.s; }
+  void print(float v,int d){ output += String(v,d).s; }
+  void print(double v,int d){ output += String(v,d).s; }
+  void print(int v,int base){ char b[34]; snprintf(b,34, base==16?"%X":"%d", v); output+=b; }
+  template<class T> void println(T v){ print(v); output += "\n"; }
+  void println(float v,int d){ print(v,d); output += "\n"; }
+  void println(double v,int d){ print(v,d); output += "\n"; }
+  void println(){ output += "\n"; }
+  void write(uint8_t c){ output += (char)c; }
   operator bool() const { return true; }
 };
 extern HardwareSerial Serial;
