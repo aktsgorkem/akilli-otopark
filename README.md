@@ -73,7 +73,3 @@ So far it has been tested this way, not on assembled hardware.
 
 A web page on an ESP32 showing free spaces, logging entries to an SD card, and a coin or card payment module
 instead of the attendant's `#`.
-
----
-*This is a study project. I wrote it together with Claude, an AI assistant, and I'm using it to learn how
-each part works.*

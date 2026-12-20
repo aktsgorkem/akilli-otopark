@@ -72,7 +72,3 @@ cd test && ./run_tests.sh
 
 Boş yer sayısını gösteren ESP32 üzerinde bir web sayfası, girişleri SD karta kaydetmek ve görevlinin `#` tuşu
 yerine bozuk para ya da kartlı ödeme modülü.
-
----
-*Bu bir öğrenme projesi. Claude adlı yapay zekâ asistanıyla birlikte yazdım ve her parçanın nasıl çalıştığını
-öğrenmek için kullanıyorum.*
